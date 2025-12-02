@@ -13,9 +13,20 @@ E-mail: ${email}%0A
 Mensagem: ${mensagem}`;
 
   // Substitua +55DDDSEUNUMERO pelo seu WhatsApp
-  const url = `https://wa.me/5598970188273?text=${texto}`;
+  const url = `https://wa.me/559884184009?text=${texto}`;
 
   window.open(url, "_blank");
   alert("Denúncia enviada com sucesso!");
     this.reset();
 });
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".hero-slides .slide");
+
+function changeSlide() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
+}
+
+setInterval(changeSlide, 4500); // troca a cada 4.5s

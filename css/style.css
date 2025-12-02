@@ -29,7 +29,7 @@ header {
 }
 
 header .logo img {
-    height: 60px;
+    height: 70px;
 }
 
 nav ul {
@@ -51,27 +51,48 @@ nav ul li a:hover {
 
 /* HERO */
 .hero {
-    width: 100%;
-    height: 100vh;
-    background: url('../imgs/fundo.jpg') center/cover;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 0 50px;
     position: relative;
+
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+}
+.hero-slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.6s ease-in-out;
+}
+
+.hero-slides img.active {
+    opacity: 1;
 }
 
 .hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(10, 50, 10, 0.8);
+    background: rgba(10, 50, 10, 0.7); /* overlay verde igual ao layout */
+    z-index: 1;
 }
 
 .hero-content {
     position: relative;
-    max-width: 900px;
+    z-index: 2;
 }
 
 .hero-content .welcome {
